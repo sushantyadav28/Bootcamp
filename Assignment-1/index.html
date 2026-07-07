@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student CRUD</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin:40px;
+            background:#f4f4f4;
+        }
+        h2{
+            color:#333;
+        }
+        input{
+            padding:8px;
+            width:200px;
+            margin:5px;
+        }
+        button{
+            padding:8px 12px;
+            margin:5px;
+            cursor:pointer;
+        }
+        ul{
+            margin-top:20px;
+        }
+        li{
+            padding:6px;
+            background:white;
+            margin:5px 0;
+            list-style:none;
+            border-radius:5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Student CRUD Application</h2>
+
+<input type="text" id="studentName" placeholder="Enter Student Name">
+<button onclick="addStudent()">Add Student</button>
+
+<br><br>
+
+<input type="number" id="updateIndex" placeholder="Index">
+<input type="text" id="updateName" placeholder="New Name">
+<button onclick="updateStudent()">Update Student</button>
+
+<br><br>
+
+<input type="number" id="deleteIndex" placeholder="Index">
+<button onclick="deleteStudent()">Delete Student</button>
+
+<h3>Student List</h3>
+<ul id="studentList"></ul>
+
+<script>
+
+let students = ["Rahul", "Aman", "Priya"];
+
+function displayStudents(){
+    let list = document.getElementById("studentList");
+    list.innerHTML = "";
+    students.forEach((student,index)=>{
+        let li = document.createElement("li");
+        li.innerHTML = index + " : " + student;
+        list.appendChild(li);
+    });
+}
+
+// CREATE
+function addStudent(){
+    let name = document.getElementById("studentName").value.trim();
+    if(name===""){
+        alert("Enter Student Name");
+        return;
+    }
+    students.push(name);
+    document.getElementById("studentName").value="";
+    displayStudents();
+}
+
+// UPDATE
+function updateStudent(){
+    let index = document.getElementById("updateIndex").value;
+    let newName = document.getElementById("updateName").value.trim();
+    if(index==="" || newName===""){
+        alert("Enter Index and New Name");
+        return;
+    }
+    if(index>=0 && index<students.length){
+        students[index]=newName;
+        displayStudents();
+    }
+    else{
+        alert("Invalid Index");
+    }
+    document.getElementById("updateIndex").value="";
+    document.getElementById("updateName").value="";
+}
+
+// DELETE
+function deleteStudent(){
+    let index = document.getElementById("deleteIndex").value;
+    if(index>=0 && index<students.length){
+        students.splice(index,1);
+        displayStudents();
+    }
+    else{
+        alert("Invalid Index");
+    }
+    document.getElementById("deleteIndex").value="";
+}
+
+// READ
+displayStudents();
+
+</script>
+
+</body>
+</html>

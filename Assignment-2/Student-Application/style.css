@@ -1,0 +1,52 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI;
+}
+body{
+    background:#4facfe;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+.container{
+    width:800px;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+h2,h3{
+    text-align:center;
+    margin-bottom:20px;
+}
+input,select,button{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+button{
+    background:#4facfe;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+button:hover{
+    background:#2388f7;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+th{
+    background:#4facfe;
+    color:white;
+}
